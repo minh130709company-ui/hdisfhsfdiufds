@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>...</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.container{
+    max-width:90%;
+    font-size:20px;
+    line-height:1.6;
+    z-index:2;
+}
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    background:white;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+}
+
+.heart{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4d6d;
+    transform:rotate(45deg);
+    animation:fall linear infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4d6d;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-7.5px;
+    left:0;
+}
+
+.heart::after{
+    left:-7.5px;
+    top:0;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-10vh) rotate(45deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(45deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <span id="text"></span><span class="cursor"></span>
+</div>
+
+<script>
+const message = `Anh không biết bắt đầu từ đâu nữa...
+Chỉ là hôm nay anh nhớ em nhiều một chút.
+À không...
+Nhiều hơn một chút.
+Thật ra là rất nhiều.
+
+Nếu em đang đọc tới đây,
+thì chắc em cũng đang mỉm cười đúng không?
+
+Vì em cười lên...
+là tim anh loạn nhịp luôn đó.`;
+
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i) === "\n" ? "<br>" : message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
